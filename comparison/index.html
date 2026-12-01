@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare the Engineering College website built without AI skills and with the frontend-design, forms and keyboard skills.">
+  <meta name="theme-color" content="#10233f">
+  <title>Skills comparison | Engineering College</title>
+  <style>
+    :root{--navy:#10233f;--blue:#1f5f8b;--ink:#182635;--muted:#4f6275;--line:#d5dee6;--soft:#f3f6f8;--gold:#e9b75b;--ok:#17633d;--bad:#9a3028}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.0625rem;line-height:1.6}
+    a{color:var(--blue)}
+    a:hover{color:var(--navy)}
+    :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+    .site-header :focus-visible,.skip-link:focus-visible{outline-color:var(--gold)}
+    @media(forced-colors:active){:focus-visible,.site-header :focus-visible,.skip-link:focus-visible{outline-color:Highlight}}
+    #main:focus{outline:none}
+    .skip-link{position:absolute;left:1rem;top:-4rem;z-index:10;padding:.7rem 1rem;background:#fff;color:var(--navy);border-radius:.4rem;font-weight:700}
+    .skip-link:focus{top:1rem}
+    .wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+    .site-header{background:var(--navy);color:#fff;padding:3.5rem 0 3rem}
+    .site-header a{color:#fff}
+    .site-header h1{margin:0 0 1rem;font-size:clamp(2rem,5vw,3.25rem);line-height:1.1;letter-spacing:-.02em;max-width:22ch}
+    .site-header p{margin:0;max-width:62ch;color:#d7e2ec;font-size:1.125rem}
+    main{padding:3rem 0 4rem}
+    h2{font-size:1.6rem;line-height:1.2;margin:3rem 0 1rem;letter-spacing:-.01em}
+    h3{font-size:1.2rem;margin:0 0 .5rem}
+    p{max-width:68ch}
+    .versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.25rem;margin-top:0}
+    .version{border:1px solid var(--line);border-radius:12px;padding:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+    .version.with{border:2px solid var(--blue)}
+    .version p{margin:0;color:var(--muted)}
+    .version ul{margin:0;padding-left:1.2rem;color:var(--muted)}
+    .version .open{margin-top:auto;display:inline-block;align-self:start;padding:.7rem 1.1rem;border-radius:999px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff}
+    .version .open:hover{background:var(--blue);color:#fff}
+    .version.without .open{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+    table{border-collapse:collapse;width:100%;min-width:40rem;font-size:.97rem}
+    caption{text-align:left;padding:1rem;font-weight:700}
+    th,td{padding:.8rem 1rem;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+    thead th{background:var(--soft);border-top:0}
+    tbody th{font-weight:700;width:22%}
+    .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.25rem}
+    .skill{background:var(--soft);border-radius:12px;padding:1.4rem}
+    .skill p{margin:.25rem 0 0;color:var(--muted)}
+    .tag{display:inline-block;font-size:.85rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;margin-bottom:.6rem}
+    .tag.applied{background:#e5f3ea;color:var(--ok)}
+    .tag.planned{background:#fdf2dc;color:#6b4a07}
+    ol.try li+li{margin-top:.5rem}
+    code{font-size:.92em;background:var(--soft);padding:.1rem .35rem;border-radius:4px}
+    footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.95rem}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Engineering College, with and without AI skills</h1>
+      <p>The same six-page website, built twice: once without agent skills, and once with Claude Code using the <code>frontend-design</code>, <code>forms</code> and <code>keyboard</code> skills. Open both versions and try the forms and keyboard navigation to see the difference.</p>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <h2 id="versions-heading">Open a version</h2>
+      <div class="versions" role="list" aria-labelledby="versions-heading">
+        <section class="version without" role="listitem" aria-labelledby="without-title">
+          <h3 id="without-title">Without skills</h3>
+          <p>The original website, unchanged.</p>
+          <ul>
+            <li>Bootstrap layout, filters and client-side form validation</li>
+            <li>Errors not linked to fields, no error summary</li>
+            <li>Phone format check silently ignored by current browsers</li>
+          </ul>
+          <a class="open" href="without-skills/index.html">Open the original website</a>
+        </section>
+        <section class="version with" role="listitem" aria-labelledby="with-title">
+          <h3 id="with-title">With skills</h3>
+          <p>The improved website. This is also the main site.</p>
+          <ul>
+            <li>Accessible error summary and linked error messages</li>
+            <li>Focus never hidden behind the fixed navbar</li>
+            <li>Mobile menu closes with Escape</li>
+          </ul>
+          <a class="open" href="with-skills/index.html">Open the improved website</a>
+        </section>
+      </div>
+      <p>The main website at <a href="../index.html">the site root</a> is the same as the improved version.</p>
+
+      <h2>How each skill was used</h2>
+      <div class="skills">
+        <section class="skill" aria-labelledby="skill-forms">
+          <span class="tag applied">Implemented</span>
+          <h3 id="skill-forms"><code>forms</code></h3>
+          <p>Audited the registration and contact forms against WCAG 2.2 AA and fixed every Critical and Serious issue: error messages linked to their fields, an error summary, radio-group and checkbox errors, required-field instructions, and specific error messages.</p>
+        </section>
+        <section class="skill" aria-labelledby="skill-keyboard">
+          <span class="tag applied">Implemented</span>
+          <h3 id="skill-keyboard"><code>keyboard</code></h3>
+          <p>Audited all six pages for keyboard use. Fixed focus hidden behind the fixed navbar, low-contrast focus rings, the skip-link target, the mobile menu overlay, the honeypot field and the date-picker focus ring.</p>
+        </section>
+        <section class="skill" aria-labelledby="skill-design">
+          <span class="tag planned">Audit and plan only</span>
+          <h3 id="skill-design"><code>frontend-design</code></h3>
+          <p>Used to audit the visual design and produce a redesign plan: palette, typography, layout and animation. The redesign has not been implemented yet, so both versions look almost the same.</p>
+        </section>
+      </div>
+
+      <h2>What changed</h2>
+      <div class="table-wrap" role="region" aria-labelledby="changes-caption" tabindex="0">
+        <table>
+          <caption id="changes-caption">Differences between the two versions</caption>
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">Without skills</th><th scope="col">With skills</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Form errors</th><td>Error text sits next to the field but is not announced by screen readers</td><td>Each error is linked with <code>aria-describedby</code>, and the field is marked with <code>aria-invalid</code>. Both are removed once the error is fixed</td></tr>
+            <tr><th scope="row">Error summary</th><td>None; focus jumps to the first invalid field</td><td>A focused summary lists every problem, with links that move focus to each field</td></tr>
+            <tr><th scope="row">Study mode and terms</th><td>Their error messages never appear on screen</td><td>Errors are visible and linked to the radio group and checkbox</td></tr>
+            <tr><th scope="row">Required fields</th><td>Explained after the submit button (contact) or not at all (registration)</td><td>Explained before the first field of each form</td></tr>
+            <tr><th scope="row">Phone number</th><td>Format check is invalid in current Chrome and ignored</td><td>Working pattern, plus a hint describing the accepted format</td></tr>
+            <tr><th scope="row">Focus visibility</th><td>Gold ring with poor contrast on white backgrounds</td><td>Navy ring on light areas, gold on dark areas, with a high-contrast mode fallback</td></tr>
+            <tr><th scope="row">Fixed navbar</th><td>Can cover the focused element</td><td>Scroll padding keeps focus visible below the navbar</td></tr>
+            <tr><th scope="row">Mobile menu</th><td>Stays open over the page when focus moves away</td><td>Closes with Escape, or when focus leaves the menu</td></tr>
+            <tr><th scope="row">Mobile layout</th><td>12px sideways scroll on Contact and Registration at 375px</td><td>No sideways scroll</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Try the difference yourself</h2>
+      <ol class="try">
+        <li>Open Registration in each version and press the submit button without filling anything in.</li>
+        <li>Load any page and press Tab repeatedly. Watch the focus ring on white backgrounds and near the top of the page.</li>
+        <li>On a narrow screen, open the menu, then press Escape.</li>
+        <li>In Registration, enter <code>abc12345</code> as the phone number and submit.</li>
+      </ol>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Full documentation of the skills, every change and the test results: <a href="https://github.com/cooldrk1/midterm-engineering-college/blob/main/docs/skills.md">docs/skills.md on GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

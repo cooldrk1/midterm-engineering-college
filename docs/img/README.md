@@ -1,8 +1,5 @@
 # Screenshot evidence
 
-Add the two real browser screenshots required by the assignment here:
+Before/after screenshots were intentionally skipped for this project, so this folder contains no images.
 
-- `before.png`: project page before asking the agent to use `frontend-design`
-- `after.png`: the same page after the agent has used `frontend-design`
-
-Do not use generated mockups; capture the actual page in the browser.
+See [`../skills.md`](../skills.md) for how the skills were used and how the changes were verified.
